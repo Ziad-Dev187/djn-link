@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Slim publish: UI strings are manual (L10n), formats explicit, so
+         invariant globalization + English-only satellites are safe and
+         drop ICU + localized framework resources from the bundle. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>DjnLink</AssemblyName>
+    <RootNamespace>DjnLink.App</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>1.0.4</Version>
+    <Company>Ziad Elbadrashini</Company>
+    <Product>Djn Link</Product>
+    <Description>Djn Link: link your phone and PC on the local network. No account, no cloud.</Description>
+    <Deterministic>true</Deterministic>
+    <DebugType Condition="'$(Configuration)'=='Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)'=='Release'">false</DebugSymbols>
+    <!-- Single-file publish (win-x64, self-contained) -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+    <PackageReference Include="PDFsharp" Version="6.1.1" />
+    <ProjectReference Include="..\DjnLink.Core\DjnLink.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="app.ico" />
+    <Resource Include="app.ico" />
+  </ItemGroup>
+</Project>

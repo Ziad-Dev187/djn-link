@@ -1,0 +1,20 @@
+name: Something's broken 🐛
+description: Tell us what happened — Arabic or English, whichever is easier.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      placeholder: "I tapped… and expected…, but instead…"
+    validations:
+      required: true
+  - type: input
+    id: devices
+    attributes:
+      label: Your phone and Windows versions
+      placeholder: "Redmi Note 11, Android 13 · Windows 11"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else? Screenshots help a lot 📸
