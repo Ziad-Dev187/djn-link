@@ -82,7 +82,6 @@ public partial class MainWindow
         catch (Exception ex) { Log("⚠️ " + ex.Message); }
     }
 
-    // ------------------------------------------------------------ sync batch
 
     internal void ShowSyncBatch(PeerInfo peer, SyncManifestResult result)
     {

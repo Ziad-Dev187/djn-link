@@ -1,17 +1,17 @@
 # What's new — ايه الجديد
 
-## v1.0.1 — pairing actually completes now 🔧
+## v1.0.1 — pairing actually completes now 
 
 Confirming pairing on the laptop could leave the phone waiting forever:
 the laptop recorded your confirmation but never told the phone. Fixed on
 both sides, with tests for confirming in either order. Sorry about that —
-and thank you to the first person who hit it and told us. 💛
+and thank you to the first person who hit it and told us. 
 
 تأكيد الاقتران من اللاب كان ممكن يسيب الموبايل مستني للأبد: اللاب كان
 بيسجل تأكيدك بس ما بيبلغش الموبايل. اتصلحت في النسختين، مع اختبارات
 للتأكيد بأي ترتيب.
 
-## v1.0.0 — the first official release 🎉
+## v1.0.0 — the first official release 
 
 After a lot of building, testing, breaking, and fixing, Djn Link is
 officially here.
@@ -45,4 +45,4 @@ officially here.
   settings) — the app shows you the one-time fix.
 
 Thanks for trying it. Tell us what breaks, what you love, and what you
-wish it did — that's how the next version gets better. 💛
+wish it did — that's how the next version gets better. 

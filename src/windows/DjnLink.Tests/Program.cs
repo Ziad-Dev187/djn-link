@@ -47,7 +47,6 @@ static byte[] Jpeg(int width = 640, int height = 480) => new byte[]
     0xFF, 0xD9,
 };
 
-// ------------------------------------------------------------ host fixture
 string root = Path.Combine(Path.GetTempPath(), "djnlink-tests-" + Guid.NewGuid().ToString("N")[..8]);
 Directory.CreateDirectory(root);
 string receiveDir = Path.Combine(root, "received");
@@ -2600,7 +2599,6 @@ int passed = results.Count(r => r.Ok);
 Console.WriteLine($"\n{passed}/{results.Count} tests passed");
 return passed == results.Count ? 0 : 1;
 
-// ------------------------------------------------------------- test doubles
 
 sealed class StubApprovals : ILinkApprovals
 {

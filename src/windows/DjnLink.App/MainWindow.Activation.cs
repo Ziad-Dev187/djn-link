@@ -57,7 +57,6 @@ public partial class MainWindow
         RefreshActivation(forceFirewallCheck: true);
     }
 
-    // ------------------------------------------------------------- snapshot
 
     private ActivationSnapshot ActivationSnapshotNow()
     {
@@ -213,7 +212,6 @@ public partial class MainWindow
         finally { _syncingCheckboxes = false; }
     }
 
-    // ---------------------------------------------------------- enable actions
 
     private async void ActivationEnable_Click(object sender, RoutedEventArgs e)
     {
@@ -404,7 +402,6 @@ public partial class MainWindow
         RefreshActivation();
     }
 
-    // ------------------------------------------------------- immediate toggles
 
     private void ApplyStartWindowsToggle()
     {
@@ -475,7 +472,6 @@ public partial class MainWindow
         RefreshActivation();
     }
 
-    // ------------------------------------------------------------ auto-connect
 
     /// <summary>Discovery updates: refresh the list (with per-device connect
     /// buttons) and auto-connect trusted devices that are not connected.</summary>

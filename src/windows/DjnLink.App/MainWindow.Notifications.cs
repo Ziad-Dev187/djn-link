@@ -26,7 +26,7 @@ public partial class MainWindow
     private bool _mediaPollRunning;
     private string? _lastPcMediaKey;
 
-    private void InitV2(List<string>? initialSendPaths)
+    private void InitNotifications(List<string>? initialSendPaths)
     {
         NotificationsList.ItemsSource = _notifications;
         MutedAppsList.ItemsSource = _mutedApps;
@@ -82,7 +82,7 @@ public partial class MainWindow
             foreach (var path in initialSendPaths) QueueSendFile(path, requireConfirm: TrustedPeer() is null);
     }
 
-    private void WireV2Events()
+    private void WireNotificationEvents()
     {
         _host.NotificationPosted += (peer, n) => Ui(() => OnNotificationPosted(peer, n));
         _host.NotificationRemoved += (peer, id) => Ui(() => RemoveNotification(peer.DeviceId + "|" + id));
@@ -105,7 +105,6 @@ public partial class MainWindow
         });
     }
 
-    // ---------------------------------------------------------- notifications
 
     private void OnNotificationPosted(PeerInfo peer, PhoneNotification n)
     {
@@ -218,7 +217,6 @@ public partial class MainWindow
         RefreshNotifEmpty();
     }
 
-    // ------------------------------------------------------------------ toast
 
     private void ShowToast(NotificationVm vm)
     {
@@ -321,7 +319,6 @@ public partial class MainWindow
         }
     }
 
-    // ------------------------------------------------------------------ media
 
     private void OnPhoneMedia(DjnLink.Core.MediaState state)
     {
@@ -419,7 +416,6 @@ public partial class MainWindow
     private async void MediaMute_Click(object sender, RoutedEventArgs e) =>
         await MediaControlAsync("mute");
 
-    // ------------------------------------------------------------ remote input
 
     private void OnRemoteInput(RemoteInput input)
     {
@@ -442,7 +438,6 @@ public partial class MainWindow
         }
     }
 
-    // ------------------------------------------------------- local quiet mode
 
     private void QuietButton_Click(object sender, RoutedEventArgs e) =>
         SetQuiet(!_settings.QuietMode);
@@ -467,7 +462,6 @@ public partial class MainWindow
     private void RefreshQuietButton() =>
         QuietButton.Content = (_settings.QuietMode ? "🔕 " : "🔔 ") + L10n.T("quiet");
 
-    // ------------------------------------------------------------- send queue
 
     /// <summary>Explorer verb / --send entry: send now if a trusted phone is
     /// connected, otherwise queue with a clear status and flush on connect.</summary>

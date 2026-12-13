@@ -97,7 +97,6 @@ public partial class MainWindow
         catch { /* peer may already be gone */ }
     }
 
-    // ---------------------------------------------------------- camera list
 
     private async Task RefreshPcCameraListAsync()
     {
@@ -186,7 +185,6 @@ public partial class MainWindow
         await StartPcCameraAsync(peer, width, height, fps, announce: false);
     }
 
-    // ------------------------------------------------------------- start/stop
 
     private async void PcCamToggle_Click(object sender, RoutedEventArgs e)
     {
@@ -438,7 +436,6 @@ public partial class MainWindow
             s.FramesPerSecond.ToString("0.#"), last);
     }
 
-    // ------------------------------------------------- receive folder (Desktop)
 
     internal void RefreshReceiveFolderUi()
     {
@@ -477,7 +474,6 @@ public partial class MainWindow
             $"/select,\"{path}\"") { UseShellExecute = false });
     }
 
-    // ------------------------------------------------------------- arrivals
 
     private void LoadRecentArrivals()
     {
@@ -621,7 +617,6 @@ public partial class MainWindow
         catch (Exception ex) { ShowError(ex.Message); }
     }
 
-    // ------------------------------------------------------------ arrival toast
 
     private void ShowArrivalToast(ArrivalVm vm, string title)
     {

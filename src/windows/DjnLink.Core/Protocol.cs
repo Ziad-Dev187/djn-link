@@ -152,7 +152,6 @@ public static class LinkCrypto
         return value.ToString("D6");
     }
 
-    // ------------------------------------------ v6 commitment handshake
     // Byte-exact with PROTOCOL.md «v6 commitment handshake» and the
     // Android Crypto.java mirror. Every variable field is length-prefixed
     // (uint32BE length || bytes) so field boundaries can never be shifted
@@ -298,7 +297,6 @@ public static class LinkCrypto
         return plain;
     }
 
-    // ------------------------------------------------ v1 frame hardening
     // Direction-separated keys: kI2R = SHA-256(sessionSecret || 0x01),
     // kR2I = SHA-256(sessionSecret || 0x02). Initiator sends with kI2R,
     // responder with kR2I, so a reflected frame can never decrypt in the

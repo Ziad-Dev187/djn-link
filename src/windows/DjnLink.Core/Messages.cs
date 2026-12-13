@@ -79,7 +79,6 @@ public sealed class DenyApprovals : ILinkApprovals
         Task.FromResult(false);
 }
 
-// ------------------------------------------------------------ v0.2 messages
 
 /// <summary>Phone notification mirrored to the PC (notification_posted).</summary>
 public sealed record PhoneNotification(string Id, string Package, string AppName,
@@ -158,7 +157,6 @@ public sealed class RemoteInputGate
     }
 }
 
-// ------------------------------------------------------------ v0.3 messages
 
 /// <summary>sync_manifest handled: what we asked for vs already had.</summary>
 public sealed record SyncManifestResult(string FolderId, SyncDiff Diff);

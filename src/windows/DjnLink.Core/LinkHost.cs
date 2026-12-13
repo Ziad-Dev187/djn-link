@@ -120,7 +120,6 @@ public sealed class LinkHost : IDisposable
 
     public void Dispose() => Stop();
 
-    // ------------------------------------------------------------ connecting
 
     /// <summary>Connect out to a peer (discovered or manual IP). Pairing, if
     /// needed, proceeds asynchronously through the approvals callback.</summary>
@@ -997,7 +996,6 @@ public sealed class LinkHost : IDisposable
         return trusted.Count;
     }
 
-    // ---------------------------------------------------------------- sending
 
     private List<Session> TargetSessions(string? deviceId, bool trustedOnly = true)
     {
@@ -1066,7 +1064,6 @@ public sealed class LinkHost : IDisposable
             ["battery"] = battery, ["charging"] = charging,
         });
 
-    // ------------------------------------------------------------ v0.2 sends
 
     public Task SendNotificationReplyAsync(string deviceId, string notificationId, string text) =>
         SendToAsync(deviceId, new JsonObject
@@ -1099,7 +1096,6 @@ public sealed class LinkHost : IDisposable
             ["positionMs"] = state.PositionMs, ["durationMs"] = state.DurationMs,
         });
 
-    // ------------------------------------------------ laptop camera -> phone
 
     /// <summary>Begin a laptop-camera stream to a trusted phone. The gate
     /// dedupes: a phone request and a PC-UI click racing each other start
@@ -1517,7 +1513,6 @@ public sealed class LinkHost : IDisposable
         }
     }
 
-    // --------------------------------------------------------------- dispatch
 
     /// <summary>Per-session, per-type flood limits. Remote input has its
     /// own 120/s gate; everything else is human-scale traffic and gets a

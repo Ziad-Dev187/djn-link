@@ -26,14 +26,14 @@ public partial class MainWindow
     private readonly DispatcherTimer _pcCamStatusTimer =
         new() { Interval = TimeSpan.FromMilliseconds(500) };
     private int _syncReceivedCount;
-    private bool _v3Ready; // guards Perm_Changed while InitV3 sets checkbox states
+    private bool _v3Ready; // guards Perm_Changed while InitSecurity sets checkbox states
 
     /// <summary>Manual-sync destination: the Sync subfolder of the
     /// receive folder. Derived, not a user setting (no auto-backup).</summary>
     private string SyncFolder =>
         StoragePaths.DefaultSyncFolder(_settings.ReceiveFolder);
 
-    private void InitV3()
+    private void InitSecurity()
     {
         SecurityDevicesList.ItemsSource = _securityDevices;
         ScansList.ItemsSource = _scans;
@@ -55,7 +55,7 @@ public partial class MainWindow
         _v3Ready = true;
     }
 
-    private void WireV3Events()
+    private void WireSecurityEvents()
     {
         _host.SyncManifestHandled += (peer, result) => Ui(() => OnSyncManifest(peer, result));
         _host.PeerConnected += _ => Ui(RefreshSecurityDevices);
@@ -72,7 +72,6 @@ public partial class MainWindow
         });
     }
 
-    // --------------------------------------------------------- security center
 
     private bool _refreshingSecurityDevices;
     private void RefreshSecurityDevices()
@@ -168,7 +167,6 @@ public partial class MainWindow
         Balloon(L10n.T("security_title"), L10n.F("panic_done", unpaired));
     }
 
-    // ------------------------------------------------- manual sync visibility
 
     private void OnSyncManifest(PeerInfo peer, SyncManifestResult result)
     {
@@ -188,7 +186,6 @@ public partial class MainWindow
         RefreshSyncBatchBanner();
     }
 
-    // ---------------------------------------------------------------- scanner
 
     private readonly SemaphoreSlim _scanGate = new(2, 2);
     private void OnScanReceived(ReceivedFile file)

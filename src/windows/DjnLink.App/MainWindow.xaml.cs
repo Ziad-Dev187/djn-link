@@ -133,10 +133,10 @@ public partial class MainWindow : Window, ILinkApprovals
         ClipSyncCheck.IsChecked = _settings.ClipboardSync;
 
         WireHostEvents();
-        WireV2Events();
-        WireV3Events();
-        InitV2(initialSendPaths);
-        InitV3();
+        WireNotificationEvents();
+        WireSecurityEvents();
+        InitNotifications(initialSendPaths);
+        InitSecurity();
         InitPcCamera();
         WireTransferCancelEvents();
         _pairingTimer.Tick += (_, _) =>
@@ -205,7 +205,6 @@ public partial class MainWindow : Window, ILinkApprovals
         };
     }
 
-    // ------------------------------------------------------------ host events
 
 
     /// <summary>Never open bigger than the usable screen: on a 1366x768
@@ -399,7 +398,6 @@ public partial class MainWindow : Window, ILinkApprovals
         _host.Log += m => Ui(() => Log(m));
     }
 
-    // --------------------------------------------------------------- approvals
 
     private void ShowPairingProgress(PeerInfo peer, string text)
     {
@@ -627,7 +625,6 @@ public partial class MainWindow : Window, ILinkApprovals
         return answer == MessageBoxResult.Yes;
     }
 
-    // ---------------------------------------------------------------- devices
 
     private async void ConnectDiscovered_Click(object sender, RoutedEventArgs e)
     {
@@ -731,7 +728,6 @@ public partial class MainWindow : Window, ILinkApprovals
     private PeerInfo? TrustedPeer() =>
         _host.Peers.FirstOrDefault(p => p.IsTrusted && p.IsConnected);
 
-    // ------------------------------------------------------- send & clipboard
 
     private async void SendText_Click(object sender, RoutedEventArgs e) =>
         await SendBoxAsync(body => _host.SendTextAsync(body), "text_sent");
@@ -947,7 +943,6 @@ public partial class MainWindow : Window, ILinkApprovals
         catch { /* start with an empty shelf */ }
     }
 
-    // --------------------------------------------------------------- transfers
 
     private void ChooseFiles_Click(object sender, RoutedEventArgs e)
     {
@@ -987,7 +982,6 @@ public partial class MainWindow : Window, ILinkApprovals
     private void OpenReceiveFolder_Click(object sender, RoutedEventArgs e) =>
         OpenFolderInExplorer(_host.Options.ReceiveFolder);
 
-    // ---------------------------------------------------------------- settings
 
     private void BrowseFolder_Click(object sender, RoutedEventArgs e)
     {
@@ -1047,7 +1041,6 @@ public partial class MainWindow : Window, ILinkApprovals
         Log(L10n.T("saved"));
     }
 
-    // -------------------------------------------------------------------- misc
 
     private void LangButton_Click(object sender, RoutedEventArgs e)
     {
@@ -1214,7 +1207,6 @@ public partial class MainWindow : Window, ILinkApprovals
         else Dispatcher.BeginInvoke(action);
     }
 
-    // --------------------------------------------------------- clipboard watch
 
     [DllImport("user32.dll")]
     private static extern bool AddClipboardFormatListener(IntPtr hwnd);
@@ -1257,7 +1249,6 @@ public partial class MainWindow : Window, ILinkApprovals
         return IntPtr.Zero;
     }
 
-    // ------------------------------------------------------------- system tray
 
     private void SetupTrayIcon()
     {
