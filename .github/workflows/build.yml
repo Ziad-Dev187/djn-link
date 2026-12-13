@@ -1,0 +1,36 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Protocol tests
+        run: dotnet run --project src/windows/DjnLink.Tests -c Release
+
+      - name: Publish single-file EXE
+        run: >
+          dotnet publish src/windows/DjnLink.App -c Release -r win-x64
+          --self-contained true -o publish/windows
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DjnLink-windows
+          path: publish/windows/DjnLink.exe

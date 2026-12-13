@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- No cleartext HTTP anywhere. The LAN link protocol uses raw
+         sockets (not HTTP) and is encrypted at the protocol layer. -->
+    <base-config cleartextTrafficPermitted="false" />
+    <!-- Update check/download: system trust anchors only, so a
+         user-installed CA cannot intercept GitHub traffic and feed a
+         fake release. -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">api.github.com</domain>
+        <domain includeSubdomains="false">github.com</domain>
+        <domain includeSubdomains="false">objects.githubusercontent.com</domain>
+        <domain includeSubdomains="false">release-assets.githubusercontent.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

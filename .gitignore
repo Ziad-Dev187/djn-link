@@ -1,0 +1,20 @@
+# Build output
+bin/
+obj/
+build/
+publish/
+*.apk
+*.exe
+*.zip
+
+# Signing material — never commit
+*.keystore
+*.jks
+signing.env
+*-signing/
+
+# Local state
+*.part
+*.user
+.vs/
+.idea/

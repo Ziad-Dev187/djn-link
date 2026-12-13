@@ -1,0 +1,11 @@
+name: I have an idea 💡
+description: Describe the moment it would help with.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: moment
+    attributes:
+      label: When I'm…, I wish…
+      placeholder: "When I'm…, I wish Djn Link would…"
+    validations:
+      required: true
