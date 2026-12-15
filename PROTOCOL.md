@@ -1,6 +1,10 @@
-# Djn Link Protocol v1 (prototype v0.1)
+# Djn Link Protocol
 
 Local-network only. No account, no server, no cloud relay.
+
+Sections marked historical describe removed features. They stay here
+so old peers are understood and refused, not because they still work.
+The current handshake is the v6 commitment handshake near the end.
 
 ## Discovery (UDP 47231)
 Broadcast every 3s while app is open / listening:
@@ -40,7 +44,7 @@ Plaintext first byte is the frame kind:
 - `text` {body} — shown as a message/tray item on the other device
 - `link` {url} — open on the other device (http/https only)
 - `clipboard` {body} — text clipboard; receiver sets clipboard + history
-- `tray` {id, kind: text|link, body, createdAt} — shared shelf item
+- Historical, removed: `tray` {id, kind: text|link, body, createdAt} — shared shelf item
 - `ring` {} — ring the phone even if silent (Android); show alert (Windows)
 - `file_offer` {transferId, name, size, sha256, kind: file|photo|clipboard_image}
 - `file_accept` {transferId, offset} — offset = bytes already held (.part),
@@ -48,10 +52,9 @@ Plaintext first byte is the frame kind:
 - `file_reject` {transferId, reason?}
 - `file_done` {transferId} — receiver verifies SHA-256 of assembled file
 - `file_ack` {transferId, ok, error?}
-- `recent_photos` {items:[{id,name,thumbBase64}]} — small JPEG thumbs only
-- `photo_request` {id} — then a normal file_offer of kind photo
+- Historical, removed: `recent_photos` / `photo_request` — recent-photos pull
 
-## Guest send (no pairing)
+## Historical: guest send (removed)
 Windows can open a one-time guest window showing a 6-digit code.
 Android connects with `guest:true` + `guestCode`. Guest sessions may only
 send `text` and `file_offer`, each requiring explicit accept on Windows,
@@ -66,8 +69,7 @@ and the code dies after one session or 5 minutes.
 - `notification_reply` {id, text} — PC → phone, uses the notification's
   remote-input action when canReply was true.
 - `notification_dismiss` {id} — PC → phone.
-- `call_state` {state: ringing|ongoing|ended, name} — phone → PC.
-  No phone number by default (privacy); name only when the OS exposes it.
+- Historical, removed: `call_state` call banner.
 - `media_state` {title, artist, app, playing, positionMs, durationMs}
   — either direction, describes the sender's now-playing.
 - `media_control` {action: play_pause|next|previous|volume_up|volume_down|mute}
@@ -75,35 +77,27 @@ and the code dies after one session or 5 minutes.
 - `remote_input` {kind: move|click|scroll|key|text, dx?, dy?, button?,
   key?, body?} — phone → PC touchpad/keyboard. Paired devices only,
   rate-limited, and the PC shows a visible indicator while active.
-- `dnd_state` {enabled} — either direction; sync Do Not Disturb / quiet
-  mode. Each side applies what its OS allows and reports honestly.
-- `storage_list_request` {requestId, path} / `storage_list`
-  {requestId, path, entries:[{name, isDir, size, modified}]} — PC browses
-  phone storage the user granted; paths are confined to granted roots.
-- `storage_download` {path} — PC → phone; phone answers with a normal
-  `file_offer`. No silent reads: browsing requires the phone-side toggle.
+- Historical, removed: `dnd_state` — Do Not Disturb sync.
+- Historical, removed: `storage_list_request` / `storage_list` /
+  `storage_download` — phone storage browsing.
 
 ## v0.3 messages (hello version 3; older peers accepted, unknown ignored)
-- `sync_manifest` {folderId, entries:[{path, size, modified, sha256?}]}
+- Historical, removed: auto-backup/sync. `sync_manifest` {folderId, entries:[{path, size, modified, sha256?}]}
   — sender describes a sync/backup folder; receiver replies
   `sync_want` {folderId, paths:[...]} with only missing/changed files,
   which then arrive as normal `file_offer` with kind `sync`.
   Paths are relative and confined to the sync folder on both sides.
-- `file_offer` kind `sensitive` {expiresSeconds} — receiver stores it in a
+- Historical, removed: `file_offer` kind `sensitive` {expiresSeconds} — receiver stores it in a
   protected spot, shows a countdown, and deletes it after first open or
   expiry, whichever comes first.
-- `webcam_start` {width, height, fps} / `webcam_stop` {} — PC asks phone
-  to stream; phone must show a visible indicator and can stop anytime.
-  Frames are encrypted binary frames kind `V` + JPEG bytes (<= 1 MiB).
-  v0.3 shows a PC preview window + snapshot-to-clipboard; a system virtual
-  camera driver is a later, separate step (stated honestly in UI).
+- Historical, removed: phone→PC webcam (`webcam_start`/`webcam_stop`
+  from the PC). PC camera to phone is described under v0.5 additions.
 - `file_offer` kind `scan` — phone document capture; PC converts to a
   clean PDF in the receive folder.
 - QR/barcode results travel as existing `clipboard` or `remote_input`
   text messages — no new message type needed.
-- Automation rules and the security center are local to each app, driven
-  by existing events (connect/disconnect, call_state, status battery/
-  charging). Panic disconnect = unpair + drop session immediately.
+- Historical, removed: automation rules. The security center is local
+  to each app. Panic disconnect = unpair + drop session immediately.
 
 ## v0.5 additions
 - Webcam direction: `webcam_start` {direction: "phone"|"pc", width, height,
