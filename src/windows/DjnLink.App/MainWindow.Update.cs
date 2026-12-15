@@ -285,7 +285,8 @@ public partial class MainWindow
                 UpdateLogic.IsNewer(fileVersion, CurrentVersionText());
             bool hashOk = release.Sha256 is not null &&
                 string.Equals(actualSha, release.Sha256, StringComparison.OrdinalIgnoreCase);
-            if (!mz || info.Length != release.Size || !hashOk || !versionOk)
+            if (!mz || info.Length != release.Size || !hashOk || !versionOk ||
+                !Authenticode.IsAcceptable(tempExe))
             {
                 try { Directory.Delete(dir, recursive: true); } catch { }
                 SetUpdateStatus(L10n.T("update_size_mismatch"));
