@@ -1,5 +1,32 @@
 # What's new — ايه الجديد
 
+## v1.0.4 — security center fix
+
+The security center could refresh in a loop and hang Windows. Fixed.
+Opening links from the phone in the background also works on Xiaomi
+phones that blocked it before.
+
+مركز الأمان كان ممكن يدخل في حلقة تحديث لا نهائية ويعلّق ويندوز.
+اتصلح. وفتح الروابط من الموبايل في الخلفية بقى شغال على هواتف
+Xiaomi اللي كانت بتحظره.
+
+## v1.0.3 — links open directly
+
+Links sent to the phone now open directly. Window sizing was fixed,
+and the author's name spelling was corrected.
+
+الروابط اللي بتتبعت للموبايل بتفتح مباشرة دلوقتي. اتصلحت أبعاد
+النافذة، واتصحح إملاء اسم المؤلف.
+
+## v1.0.2 — link, media, and transfers
+
+Fixes for the link button, media controls, file transfers, and the
+security center.
+
+إصلاحات لزر الرابط، والتحكم في الوسائط، ونقل الملفات، ومركز
+الأمان.
+
+
 ## v1.0.1 — pairing actually completes now 
 
 Confirming pairing on the laptop could leave the phone waiting forever:
